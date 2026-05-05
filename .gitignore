@@ -1,0 +1,8 @@
+node_modules/
+npm-debug.log*
+.env
+.DS_Store
+discord.deb
+
+# The demo database is recreated from server.js seed data on first start.
+data/*.db

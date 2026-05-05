@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureCorp — Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <a href="/" class="logo">
+    <div class="logo-mark">SC</div>
+    SecureCorp Portal
+  </a>
+  <div class="header-right">
+    <div class="proxy-wrap">
+      <span class="proxy-label">TDS Proxy Filter</span>
+      <label class="switch">
+        <input type="checkbox" id="filterToggle">
+        <span class="track"></span>
+      </label>
+      <span class="status-pill pill-off" id="statusPill">OFF</span>
+    </div>
+  </div>
+</header>
+
+<div class="page-body">
+
+  <!-- LEFT: Login form -->
+  <div class="left-pane">
+    <div class="login-brand">
+      <div class="brand-tag">&#x1F512; Employee Portal</div>
+      <h1>Welcome back</h1>
+      <p>Sign in to access your SecureCorp account.</p>
+    </div>
+
+    <div class="login-form-wrap">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="e.g. john_doe" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="text" id="password" placeholder="e.g. pass456" autocomplete="off" spellcheck="false">
+      </div>
+      <button class="btn-login" onclick="doLogin()">Sign in</button>
+      <div class="result idle" id="result">Try a valid user, a wrong one, or an attack payload below.</div>
+    </div>
+
+    <div class="payloads-section">
+      <h3>Attack Payloads — click to inject</h3>
+      <div class="payload-grid">
+        <div class="payload-chip" onclick="setPayload(`' OR '1'='1`, `' OR '1'='1`)">
+          <span class="chip-name">OR bypass</span>
+          <span class="chip-code">' OR '1'='1</span>
+        </div>
+        <div class="payload-chip" onclick="setPayload(`admin'--`, `anything`)">
+          <span class="chip-name">Comment bypass</span>
+          <span class="chip-code">admin'--</span>
+        </div>
+        <div class="payload-chip" onclick="setPayload(`' OR 1=1--`, `x`)">
+          <span class="chip-name">Tautology</span>
+          <span class="chip-code">' OR 1=1--</span>
+        </div>
+        <div class="payload-chip" onclick="setPayload(`'; DROP TABLE users--`, `x`)">
+          <span class="chip-name">DROP TABLE</span>
+          <span class="chip-code">'; DROP TABLE users--</span>
+        </div>
+        <div class="payload-chip" onclick="setPayload(`' UNION SELECT id,username,password,role,email,fullname,dept,joined FROM users--`, `x`)">
+          <span class="chip-name">UNION dump</span>
+          <span class="chip-code">UNION SELECT ... FROM users--</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="users-hint" style="margin-top:auto;">
+      <div class="hint-header">&#x1F4CB; Database — valid users (reference)</div>
+      <table id="usersTable">
+        <thead>
+          <tr><th>Username</th><th>Password</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>admin</td><td>admin123</td><td><span class="role-badge role-admin">Admin</span></td></tr>
+          <tr><td>john_doe</td><td>pass456</td><td><span class="role-badge role-user">Employee</span></td></tr>
+          <tr><td>jane_smith</td><td>mypass789</td><td><span class="role-badge role-mgr">Manager</span></td></tr>
+          <tr><td>bob_jones</td><td>bobpass!</td><td><span class="role-badge role-user">Employee</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: Security panel -->
+  <div class="right-pane">
+    <div class="sec-panel-head">
+      <h2>TDS Proxy — Security Monitor</h2>
+      <span style="font-size:11px;color:#6E7681;font-family:'JetBrains Mono',monospace;" id="filterStatusText">filter: OFF</span>
+    </div>
+
+    <div class="terminal-block">
+      <div class="terminal-label">Generated SQL Query</div>
+      <div class="sql-display" id="sqlDisplay">
+        <span class="sql-kw">SELECT</span> * <span class="sql-kw">FROM</span> users
+        <span class="sql-kw">WHERE</span> username = <span class="sql-str">'<span id="sqlUser">...</span>'</span>
+        <span class="sql-kw">AND</span> password = <span class="sql-str">'<span id="sqlPass">...</span>'</span>
+      </div>
+    </div>
+
+    <div id="unionDumpArea" style="display:none;"></div>
+
+    <div class="terminal-block">
+      <div class="terminal-label">Query Log</div>
+    </div>
+
+    <div class="log-list" id="logList">
+      <div class="log-entry log-system">
+        <div class="log-lbl">SYSTEM — ready</div>
+        <div class="log-msg">TDS Proxy listening. Filter: OFF. All queries pass through unmodified.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>

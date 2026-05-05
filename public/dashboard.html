@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureCorp — Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <a href="/" class="logo">
+    <div class="logo-mark">SC</div>
+    SecureCorp Portal
+  </a>
+  <div class="header-right">
+    <span style="font-size:13px;color:var(--muted);" id="headerName">Loading...</span>
+    <button class="btn-logout" style="width:auto;margin:0;padding:6px 16px;" onclick="logout()">Sign out</button>
+  </div>
+</header>
+
+<div class="dash-body">
+
+  <!-- Left: Profile card -->
+  <div style="display:flex;flex-direction:column;gap:16px;">
+    <div class="card">
+      <div class="card-header">&#x1F464; Profile</div>
+      <div class="card-body">
+        <div id="warnBanner" style="display:none;" class="warn-banner">
+          &#x26A0; Session established via SQL Injection. This account may not be yours.
+        </div>
+        <div class="avatar" id="avatarEl">--</div>
+        <div class="user-name" id="nameEl">—</div>
+        <div class="user-role" id="roleEl">—</div>
+        <div class="user-fields">
+          <div class="user-field">
+            <span class="uf-label">Username</span>
+            <span class="uf-value" id="usernameEl">—</span>
+          </div>
+          <div class="user-field">
+            <span class="uf-label">Email</span>
+            <span class="uf-value" id="emailEl">—</span>
+          </div>
+          <div class="user-field">
+            <span class="uf-label">Department</span>
+            <span class="uf-value" id="deptEl">—</span>
+          </div>
+          <div class="user-field">
+            <span class="uf-label">Member since</span>
+            <span class="uf-value" id="joinedEl">—</span>
+          </div>
+          <div class="user-field">
+            <span class="uf-label">User ID</span>
+            <span class="uf-value" id="idEl">—</span>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="logout()">&#x2192; Sign out</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">&#x1F4CA; Account Stats</div>
+      <div class="card-body">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-val" id="sessionsEl">1</div>
+            <div class="stat-lbl">Active sessions</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="docsEl">—</div>
+            <div class="stat-lbl">Documents</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="ticketsEl">—</div>
+            <div class="stat-lbl">Open tickets</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="daysEl">—</div>
+            <div class="stat-lbl">Days active</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Activity + info -->
+  <div style="display:flex;flex-direction:column;gap:16px;">
+
+    <div class="card">
+      <div class="card-header">&#x1F4CB; Recent Activity</div>
+      <div class="card-body">
+        <div class="activity-list" id="activityList">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">&#x1F6E1; Security Info</div>
+      <div class="card-body" style="font-size:13px;color:var(--muted);line-height:1.8;">
+        <p>Your session is authenticated and encrypted. If you notice suspicious activity on your account, please contact <strong>security@securecorp.io</strong> immediately.</p>
+        <br>
+        <p>This portal is protected by SecureCorp's internal security policies. Unauthorized access attempts are logged and reported.</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
