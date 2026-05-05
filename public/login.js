@@ -86,6 +86,10 @@ function renderUnionDump(rows) {
     </div>`;
 }
 
+function toBase64(value) {
+  return btoa(unescape(encodeURIComponent(value)));
+}
+
 async function doLogin() {
   const username = document.getElementById('username').value;
   const password = document.getElementById('password').value;
@@ -95,7 +99,10 @@ async function doLogin() {
   const res = await fetch('/api/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username, password })
+    body: JSON.stringify({
+      usernameB64: toBase64(username),
+      passwordB64: toBase64(password)
+    })
   });
   const data = await res.json();
 

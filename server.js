@@ -58,6 +58,10 @@ function rowsFromResult(result) {
   });
 }
 
+function decodeBase64Field(value) {
+  return Buffer.from(String(value || ''), 'base64').toString('utf8');
+}
+
 function saveDb() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(DB_FILE, Buffer.from(db.export()));
@@ -78,7 +82,12 @@ function resetDatabase(SQL) {
 }
 
 app.post('/api/login', (req, res) => {
-  const { username = '', password = '' } = req.body;
+  const username = req.body.usernameB64
+    ? decodeBase64Field(req.body.usernameB64)
+    : (req.body.username || '');
+  const password = req.body.passwordB64
+    ? decodeBase64Field(req.body.passwordB64)
+    : (req.body.password || '');
   const query = `SELECT * FROM users WHERE username = '${username}' AND password = '${password}'`;
   const threat = detect(username) || detect(password);
 
